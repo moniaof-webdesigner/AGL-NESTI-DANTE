@@ -119,7 +119,13 @@
      Máscaras simples (telefone e CNPJ)
      --------------------------------------------------------- */
   function maskPhone(value) {
-    var digits = value.replace(/\D/g, '').slice(0, 11);
+    var digits = value.replace(/\D/g, '');
+    /* O +55 é exibido fixo no layout. Só descarta o "55" inicial quando o valor
+       tem mais de 11 dígitos (impossível para DDD + número), ou seja, quando
+       veio com o código do país (colado/autopreenchido). Os DDDs válidos,
+       inclusive o 55, nunca são alterados. */
+    if (digits.length > 11 && digits.indexOf('55') === 0) digits = digits.slice(2);
+    digits = digits.slice(0, 11);
     if (digits.length > 10) {
       return digits.replace(/(\d{2})(\d{5})(\d{0,4})/, '($1) $2-$3').trim().replace(/-$/, '');
     }

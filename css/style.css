@@ -1404,6 +1404,40 @@ textarea:focus-visible {
   outline: none;
 }
 
+/* Campo de WhatsApp com prefixo +55 fixo */
+.form__phone {
+  display: flex;
+  align-items: stretch;
+}
+
+.form__phone-prefix {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  padding: 0 0.85rem;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--color-text);
+  background-color: rgba(var(--color-primary-rgb), 0.08);
+  border: 1.5px solid var(--color-border);
+  border-right: 0;
+  border-radius: var(--radius-sm) 0 0 var(--radius-sm);
+  user-select: none;
+}
+
+.form__phone .form__input {
+  flex: 1;
+  min-width: 0;
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+}
+
+.form__hint {
+  display: block;
+  font-size: 0.8rem;
+  color: #8a8569;
+  margin-top: 0.3rem;
+}
+
 /* ---------------------------------------------------------
    14.1 DROPDOWN CUSTOMIZADO (substitui <select> nativo)
    --------------------------------------------------------- */

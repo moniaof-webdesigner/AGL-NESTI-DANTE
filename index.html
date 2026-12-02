@@ -533,7 +533,11 @@
 
             <div class="form__group">
               <label for="telefone" class="form__label">WhatsApp com DDD <span aria-hidden="true">*</span></label>
-              <input type="tel" id="telefone" name="telefone" class="form__input" required autocomplete="tel" placeholder="(11) 91234-5678" inputmode="numeric">
+              <div class="form__phone">
+                <span class="form__phone-prefix" aria-hidden="true">🇧🇷 +55</span>
+                <input type="tel" id="telefone" name="telefone" class="form__input" required autocomplete="tel-national" placeholder="(11) 91234-5678" inputmode="numeric" aria-describedby="hint-telefone error-telefone">
+              </div>
+              <span class="form__hint" id="hint-telefone">+55 (Brasil) já incluso. Informe o DDD da cidade e o número do celular.</span>
               <span class="form__error" id="error-telefone" role="alert"></span>
             </div>
 
